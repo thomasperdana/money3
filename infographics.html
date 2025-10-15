@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Guide - Understanding Money Creation Through Infographics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #1a1f2e;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c5d6;
+            --accent: #4a6bff;
+            --accent-light: #6b8aff;
+            --gradient: linear-gradient(135deg, #4a6bff 0%, #ff6b9d 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent);
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .intro h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Infographic Grid */
+        .infographic-grid {
+            display: grid;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .infographic-item {
+            background-color: var(--bg-secondary);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .infographic-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .infographic-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            background: var(--gradient);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .infographic-title {
+            font-size: 1.4rem;
+            color: var(--accent-light);
+            margin: 0;
+        }
+
+        .infographic-image {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .infographic-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .infographic-image img:hover {
+            transform: scale(1.02);
+        }
+
+        .infographic-description {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Key Takeaway Section */
+        .key-takeaway {
+            background-color: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .key-takeaway h2 {
+            font-size: 2rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .key-takeaway p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .key-takeaway ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+        }
+
+        .key-takeaway li {
+            margin-bottom: 0.8rem;
+            padding-left: 0.5rem;
+        }
+
+        .key-takeaway strong {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .infographic-item {
+                padding: 1.5rem;
+            }
+
+            .intro h1 {
+                font-size: 2rem;
+            }
+
+            .intro p {
+                font-size: 1.1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .key-takeaway {
+                padding: 2rem;
+            }
+
+            .infographic-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-dollar-sign"></i>
+                The Debt Dollar
+            </a>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="explanation.html" class="back-link">
+                    <i class="fas fa-book"></i> Detailed Explanation
+                </a>
+                <a href="video.html" class="back-link">
+                    <i class="fas fa-play"></i> Video
+                </a>
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Back to Main
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="intro">
+                <h1><i class="fas fa-chart-line"></i> Visual Guide to Understanding Money Creation</h1>
+                <p>Perfect! I've created a comprehensive series of 7 educational graphics to help you understand how US government bonds create dollars and why money is essentially debt. Here's what each graphic illustrates:</p>
+            </div>
+
+            <div class="infographic-grid">
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">1</div>
+                        <h3 class="infographic-title">The Key Players</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/key-players.jpeg" alt="Key Players">
+                    </div>
+                    <div class="infographic-description">
+                        This shows the two main entities: the US Treasury (government) that issues bonds and the Federal Reserve (central bank) that creates money.
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">2</div>
+                        <h3 class="infographic-title">Step 1: Government Issues Debt</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/government-issues-debt.jpeg" alt="Government Issues Debt">
+                    </div>
+                    <div class="infographic-description">
+                        The process begins when the Treasury needs funding, creates bonds, and sells them to commercial banks at auction.
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">3</div>
+                        <h3 class="infographic-title">Steps 2 & 3: The "Magic" of Money Creation</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/fed-buys-debt.jpeg" alt="Fed Buys Debt and Money Creation">
+                    </div>
+                    <div class="infographic-description">
+                        This illustrates how the Fed purchases those bonds from banks and creates brand new money digitally to pay for them—money that didn't exist before!
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">4</div>
+                        <h3 class="infographic-title">The Federal Reserve Balance Sheet</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/money-creation.jpeg" alt="Federal Reserve Balance Sheet">
+                    </div>
+                    <div class="infographic-description">
+                        This T-account shows the crucial concept: bonds become <strong>assets</strong> on the Fed's books, while the newly created dollars are <strong>liabilities</strong>. This is why every dollar is fundamentally debt.
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">5</div>
+                        <h3 class="infographic-title">The Town Bank Analogy</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/town-bank-analogy.jpeg" alt="Town Bank Analogy">
+                    </div>
+                    <div class="infographic-description">
+                        A simplified story showing how an IOU (bond) becomes a gift certificate (dollar)—making the concept more relatable.
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">6</div>
+                        <h3 class="infographic-title">Complete Circular Flow</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/circular-flow.jpeg" alt="Complete Circular Flow">
+                    </div>
+                    <div class="infographic-description">
+                        The full cycle showing how government bonds directly create dollars in the economy through the Fed's open market operations.
+                    </div>
+                </div>
+
+                <div class="infographic-item">
+                    <div class="infographic-header">
+                        <div class="step-number">7</div>
+                        <h3 class="infographic-title">Why the Dollar IS Debt</h3>
+                    </div>
+                    <div class="infographic-image">
+                        <img src="img/dollar-is-debt.jpeg" alt="Why the Dollar IS Debt">
+                    </div>
+                    <div class="infographic-description">
+                        The core equation: Every dollar you hold equals a claim on the Fed's assets (Treasury bonds), which represents government debt.
+                    </div>
+                </div>
+            </div>
+
+            <div class="key-takeaway">
+                <h2><i class="fas fa-bullseye"></i> Key Takeaway</h2>
+                <p>These graphics illustrate that <strong>modern money is created through debt</strong>. When you hold a dollar, you're essentially holding a piece of paper (or digital entry) that represents:</p>
+                <ul>
+                    <li>A liability on the Federal Reserve's balance sheet</li>
+                    <li>A claim on the assets the Fed holds (primarily Treasury bonds)</li>
+                    <li>A fraction of the US government's debt obligation</li>
+                </ul>
+                <p>The dollar's value comes from the "full faith and credit" of the US government—its ability to tax and generate revenue to pay back its debts in the future. This is the fundamental nature of fiat currency in modern monetary systems.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Explanation - Why a US Dollar is a Form of Debt</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #1a1f2e;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c5d6;
+            --accent: #4a6bff;
+            --accent-light: #6b8aff;
+            --gradient: linear-gradient(135deg, #4a6bff 0%, #ff6b9d 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-secondary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent);
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            padding: 4rem 0;
+        }
+
+        .video-section {
+            background-color: var(--bg-secondary);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+        }
+
+        .video-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .video-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .video-header p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: #000;
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-player {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Video Controls Info */
+        .video-info {
+            background-color: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+        }
+
+        .video-info h2 {
+            color: var(--accent-light);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .video-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-description {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Related Content */
+        .related-content {
+            background-color: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .related-content h2 {
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .related-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .related-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            background-color: var(--bg-primary);
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+        }
+
+        .related-link:hover {
+            background-color: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .video-section {
+                padding: 2rem;
+            }
+
+            .video-header h1 {
+                font-size: 2rem;
+            }
+
+            .video-header p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .video-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-dollar-sign"></i>
+                The Debt Dollar
+            </a>
+            <div class="nav-links">
+                <a href="explanation.html" class="nav-link">
+                    <i class="fas fa-book"></i> Detailed Explanation
+                </a>
+                <a href="infographics.html" class="nav-link">
+                    <i class="fas fa-images"></i> Visual Guide
+                </a>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-arrow-left"></i> Back to Main
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="video-section">
+                <div class="video-header">
+                    <h1><i class="fas fa-play-circle"></i> Video Explanation</h1>
+                    <p>Watch this comprehensive video explanation of how US government bonds create dollars and why money is essentially debt.</p>
+                </div>
+
+                <div class="video-container">
+                    <iframe class="video-player"
+                            src="https://www.youtube.com/embed/TeF0Bso_Feo"
+                            title="Why a US Dollar is a Form of Debt - Video Explanation"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="video-info">
+                    <h2><i class="fas fa-info-circle"></i> About This Video</h2>
+                    <p>This video provides a comprehensive visual explanation of the complex relationship between government debt and money creation. It complements the written explanation and infographics to give you a complete understanding of modern monetary systems.</p>
+
+                    <div class="video-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fab fa-youtube"></i>
+                            </div>
+                            <div class="feature-title">YouTube Player</div>
+                            <div class="feature-description">Full YouTube features including quality settings and captions</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-expand"></i>
+                            </div>
+                            <div class="feature-title">Fullscreen</div>
+                            <div class="feature-description">Click the fullscreen button for immersive viewing</div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-external-link-alt"></i>
+                            </div>
+                            <div class="feature-title">Watch on YouTube</div>
+                            <div class="feature-description">Click the YouTube logo to watch on the platform</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-content">
+                <h2>Explore More Content</h2>
+                <div class="related-links">
+                    <a href="https://youtu.be/TeF0Bso_Feo" target="_blank" class="related-link">
+                        <i class="fab fa-youtube"></i>
+                        <span>Watch on YouTube</span>
+                    </a>
+                    <a href="explanation.html" class="related-link">
+                        <i class="fas fa-book"></i>
+                        <span>Read the detailed written explanation</span>
+                    </a>
+                    <a href="infographics.html" class="related-link">
+                        <i class="fas fa-images"></i>
+                        <span>View the visual infographics</span>
+                    </a>
+                    <a href="index.html" class="related-link">
+                        <i class="fas fa-home"></i>
+                        <span>Return to the main interactive page</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
